@@ -160,3 +160,20 @@ The correct lesson is that freeing memory does not automatically update aliases.
 - Freeing memory ends the allocation's lifetime; it does not automatically clear every pointer to it.
 - Dereferencing NULL or using freed memory results in undefined behavior.
 - Runtime addresses can vary between executions.
+
+### Heap Ownership
+
+The function that successfully creates a heap allocation must
+ensure that the allocation has a clear owner responsible for
+releasing it with free() when it is no longer needed.
+
+In this example, main receives the Person pointers returned by
+person_new and is responsible for cleaning up the Person objects
+and their separately allocated name buffers.
+
+Each allocation has its own lifetime. Freeing a Person structure
+does not automatically free the memory referenced by its name
+pointer. Both allocations must be released separately.
+
+Ownership must be transferred explicitly if another function
+or component becomes responsible for freeing an allocation.
