@@ -102,3 +102,55 @@ The four programs demonstrate different memory-management situations:
 - crash_example: an invalid write through NULL and a segmentation fault.
 
 Valgrind provides evidence about memory errors, while source-code analysis explains why each error occurs.
+
+## 10. AI Usage, Verification, and Limitations
+
+AI was used as an assistant during this project to help explain C
+memory concepts, interpret Valgrind diagnostics, and organize the
+memory analysis.
+
+AI suggestions were treated as hypotheses rather than authoritative
+answers. Each important explanation was checked against the actual
+C source code and observed Valgrind output.
+
+### Example 1: Incorrect Pointer Aliasing Explanation
+
+An initial AI explanation claimed that calling free(a) automatically
+sets both a and b to NULL.
+
+This is incorrect. The free function releases the allocated memory
+but does not modify other pointer variables that contain the same
+address.
+
+The source code and the aliasing example demonstrate that b retains
+the old address and becomes a dangling pointer.
+
+### Example 2: Incorrect Memory Leak Explanation
+
+A preliminary AI explanation claimed that the entire Alice Person
+object was definitely lost.
+
+This was incomplete and incorrect because person_free_partial(alice)
+actually frees the Person structure.
+
+The remaining leak is the separately allocated 6-byte name buffer.
+The source code and Valgrind allocation trace confirm this.
+
+### Verification Approach
+
+To avoid relying blindly on AI-generated explanations:
+
+- Source code was inspected to identify the actual operations.
+- Valgrind output was checked to identify the reported memory errors.
+- Allocation sizes and ownership were compared with the source code.
+- Incorrect or unsupported AI explanations were corrected.
+
+### AI Limitations
+
+AI can confuse pointer variables with the memory they reference.
+It can also misidentify which allocation remains leaked if it does
+not carefully follow the allocation and deallocation sequence.
+
+Therefore, AI output alone is not proof of correct memory behavior.
+The final conclusions must be supported by source-code reasoning
+and diagnostic evidence.
